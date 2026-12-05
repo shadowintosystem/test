@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ACCESS // PROTOCOL</title>
+<style>
+:root{color-scheme:dark;--bg:#050607;--fg:#c9d1d3;--dim:#5b676b;--ac:#d4142c;--ln:#1a2023;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 50% 0,#12191b,var(--bg) 60%);color:var(--fg);font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.hide{display:none!important}
+h1{font-size:13px;letter-spacing:.45em;color:var(--dim);font-weight:400;text-align:center;margin:0 0 6px;direction:ltr}
+.glitch{font-size:34px;text-align:center;letter-spacing:.2em;color:#fff;margin:0 0 30px;direction:ltr;animation:gl 5s infinite}
+@keyframes gl{0%,92%,100%{text-shadow:none;transform:none}93%{text-shadow:2px 0 var(--ac),-2px 0 #0ff;transform:translateX(2px)}95%{text-shadow:-2px 0 var(--ac),2px 0 #0ff;transform:translateX(-2px)}}
+input,textarea,select{width:100%;background:#0a0e0f;border:1px solid var(--ln);color:var(--fg);padding:14px;font:inherit;border-radius:2px;outline:0;direction:ltr;text-align:center;letter-spacing:.2em}
+textarea{direction:rtl;text-align:right;letter-spacing:0;min-height:110px;resize:vertical}
+select{direction:rtl;text-align:right;letter-spacing:0}
+input:focus,textarea:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+button{width:100%;margin-top:12px;background:transparent;border:1px solid var(--ac);color:#fff;padding:13px;font:inherit;letter-spacing:.15em;cursor:pointer;border-radius:2px;transition:.2s}
+button:hover{background:var(--ac)}button.sm{width:auto;margin:0;padding:4px 10px;font-size:12px;border-color:var(--ln);color:var(--dim)}
+.err{color:var(--ac);text-align:center;min-height:24px;margin-top:10px;font-size:14px}
+.foot{text-align:center;color:var(--dim);font-size:11px;letter-spacing:.3em;margin-top:30px;direction:ltr}
+/* scan */
+.scan{text-align:center}
+.face{position:relative;width:200px;height:260px;margin:0 auto 22px}
+.face svg{width:100%;height:100%;overflow:visible}
+.oval{fill:none;stroke:#2a3438;stroke-width:1.5;stroke-dasharray:6 5}
+.pt{fill:var(--ac);opacity:0;animation:pt .4s forwards}
+@keyframes pt{to{opacity:1}}
+.beam{position:absolute;left:-14px;right:-14px;height:2px;background:var(--ac);box-shadow:0 0 18px 4px rgba(212,20,44,.6);animation:bm 1.5s ease-in-out infinite alternate}
+@keyframes bm{from{top:4%}to{top:96%}}
+.bar{height:2px;background:var(--ln);margin:14px auto;width:200px}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.st{font-size:13px;letter-spacing:.2em;color:var(--dim);direction:ltr;min-height:22px}
+.ok{color:#fff;font-size:20px;letter-spacing:.25em;direction:ltr}
+/* messages */
+.card{border:1px solid var(--ln);background:rgba(10,14,15,.85);padding:18px;margin-bottom:16px;border-right:2px solid var(--ac)}
+.card small{display:block;color:var(--dim);font-size:11px;letter-spacing:.15em;margin-bottom:8px;direction:ltr;text-align:right}
+.card p{margin:0 0 10px;white-space:pre-wrap;font-size:17px}
+audio{width:100%;height:38px;filter:invert(.88) hue-rotate(180deg)}
+.who{color:var(--ac);letter-spacing:.3em;font-size:12px;direction:ltr;text-align:center;margin-bottom:4px}
+.nm{font-size:28px;text-align:center;color:#fff;margin:0 0 24px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+label{display:block;color:var(--dim);font-size:12px;margin:14px 0 6px}
+.note{color:var(--dim);font-size:12px;text-align:center}
+.wrap{position:relative;z-index:1}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.3;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.85))}
+.hud{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.2em;color:var(--dim);direction:ltr;z-index:3}
+.hud span:first-child::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin-right:8px;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.15}}
+.log{direction:ltr;text-align:left;font-size:11px;line-height:1.6;color:#19c37d;margin:0 auto;max-width:330px;white-space:pre-wrap;overflow:hidden}
+#boot{margin-bottom:22px;min-height:70px;color:var(--dim)}
+#log{height:130px;margin-top:14px;opacity:.85}
+.face b{position:absolute;width:22px;height:22px;border:2px solid var(--ac);z-index:2}
+.c1{top:-10px;left:-18px;border-right:0!important;border-bottom:0!important}.c2{top:-10px;right:-18px;border-left:0!important;border-bottom:0!important}
+.c3{bottom:-10px;left:-18px;border-right:0!important;border-top:0!important}.c4{bottom:-10px;right:-18px;border-left:0!important;border-top:0!important}
+.face::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,rgba(25,195,125,.12),transparent 70%);animation:bl 1s infinite}
+.card{box-shadow:0 0 0 1px rgba(212,20,44,.1),0 12px 40px rgba(0,0,0,.7),inset 0 0 30px rgba(212,20,44,.04);animation:in .6s both}
+@keyframes in{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 14px rgba(212,20,44,.45)}
+button:hover{box-shadow:0 0 20px rgba(212,20,44,.6)}
+.nm{text-shadow:0 0 18px rgba(212,20,44,.55)}
+.glitch{text-shadow:0 0 22px rgba(255,255,255,.18)}
+#hack{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column;justify-content:center;align-items:center;padding:24px;direction:ltr}
+#hack.on{display:flex}#hack.red{background:#2a0006}
+#hack::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,0,40,.09) 0 2px,transparent 2px 4px);animation:fl .12s infinite}
+#hack .big{color:var(--ac);font-size:26px;letter-spacing:.18em;text-align:center;font-weight:700;animation:fl .15s infinite;text-shadow:3px 0 #0ff,-3px 0 var(--ac)}
+@keyframes fl{50%{opacity:.4;transform:translateX(4px)}}
+#hack pre{color:#19c37d;font-size:12px;height:44vh;overflow:hidden;white-space:pre-wrap;margin:18px 0;max-width:440px;width:100%;line-height:1.7}
+#hack .bar{width:100%;max-width:440px}
+.shake{animation:sh .22s infinite}
+@keyframes sh{0%{transform:translate(0)}25%{transform:translate(-5px,3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-4px,-3px)}}
+.card.threat{border-right-color:#ff1f3d;background:rgba(40,0,6,.82);animation:in .6s both,thr 1.4s infinite}
+@keyframes thr{50%{box-shadow:0 0 30px rgba(255,20,50,.55)}}
+.card.threat p{color:#ff4a5f;font-weight:700;text-shadow:0 0 10px rgba(255,20,50,.6)}
+.card.location{border-right-color:#19c37d}
+.tag{color:var(--ac);font-size:11px;letter-spacing:.25em;direction:ltr;text-align:left;margin-bottom:6px;animation:bl 1s infinite}
+.coords{direction:ltr;text-align:left;font-size:26px;color:#19c37d;text-shadow:0 0 12px rgba(25,195,125,.6);letter-spacing:.06em;line-height:1.5;margin:6px 0 4px}
+.trk{direction:ltr;text-align:left;font-size:11px;color:var(--ac);letter-spacing:.2em;margin-bottom:10px;animation:bl 1s infinite}
+#snd{cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+<div class="hud"><span>SYS://ΩMEGA</span><span id="snd">SND:ON</span><span id="clk"></span></div>
+<div id="hack"><div class="big" id="hbig">⚠ SYSTEM BREACH</div><pre id="hlog"></pre><div class="bar"><i id="hfill" style="display:block;height:100%;width:0;background:var(--ac);transition:width .3s"></i></div></div>
+<div class="wrap">
+
+<section id="login">
+  <h1>RESTRICTED ACCESS</h1>
+  <div class="glitch">ΩMEGA</div>
+  <pre class="log" id="boot"></pre>
+  <input id="pw" type="password" autocomplete="off" placeholder="••••••••" aria-label="Password">
+  <button id="go">تحقق من الهوية</button>
+  <div class="err" id="err"></div>
+  <div class="foot">ALL ATTEMPTS ARE LOGGED</div>
+</section>
+
+<section id="scan" class="scan hide">
+  <div class="face"><b class="c1"></b><b class="c2"></b><b class="c3"></b><b class="c4"></b>
+    <svg viewBox="0 0 200 260"><ellipse class="oval" cx="100" cy="130" rx="78" ry="108"/><g id="pts"></g></svg>
+    <div class="beam"></div>
+  </div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="st" id="st">INITIALIZING</div>
+  <pre class="log" id="log"></pre>
+</section>
+
+<section id="view" class="hide">
+  <div class="who">IDENTITY CONFIRMED</div>
+  <div class="nm" id="nm"></div>
+  <div id="msgs"></div>
+  <div class="note" id="status"></div>
+</section>
+
+<section id="admin" class="hide">
+  <div class="who">ADMIN CONSOLE</div>
+  <div class="nm" id="anm"></div>
+  <label>المستلم</label>
+  <select id="to"></select>
+  <label>نوع الرسالة</label>
+  <select id="kind"><option value="msg">✉ رسالة</option><option value="threat">☠ تهديد</option><option value="location">◎ لوكيشن</option></select>
+  <div id="locf" class="hide"><label>خط العرض LAT</label><input id="lat" inputmode="decimal" placeholder="31.953200"><label>خط الطول LNG</label><input id="lng" inputmode="decimal" placeholder="35.910600"></div>
+  <label>الرسالة</label>
+  <textarea id="txt" placeholder="…"></textarea>
+  <label>فويس (اختياري)</label>
+  <input id="aud" type="file" accept="audio/*" style="letter-spacing:0;text-align:right">
+  <button id="send">إرسال</button>
+  <div class="err" id="aerr"></div>
+  <label>الرسائل المرسلة</label>
+  <div id="sent"></div>
+</section>
+
+</div>
+<script>
+const USERS={
+  admin:{name:"المتحرش",admin:true},
+  hogan:{name:"هوجان"},
+  pure:{name:"بيور"},
+  bahr:{name:"بحر"}
+};
+const DEFAULTS={
+  hogan:"أنا شايفك يا هوجان. كل خطوة بتخطيها مسجّلة.",
+  pure:"بيور… الوقت بيخلص، وإنت عارف ليش.",
+  bahr:"بحر، المياه الهادية أخطر ما فيها."
+};
+const $=id=>document.getElementById(id);
+let me=null,all=[],PW="",lastSig="";
+
+async function poll(){if(!PW)return;try{const r=await fetch("/api/msgs?pw="+encodeURIComponent(PW));if(!r.ok)return;const d=await r.json();const sig=d.msgs.map(m=>m.id).join();if(sig!==lastSig){lastSig=sig;all=d.msgs;render()}}catch(e){}}
+
+$("go").onclick=login;
+$("pw").onkeydown=e=>{if(e.key==="Enter")login()};
+
+async function login(){
+  audio();const v=$("pw").value.trim();
+  try{const r=await fetch("/api/msgs?pw="+encodeURIComponent(v));if(!r.ok)throw 0;const d=await r.json();PW=v;me=d.user;all=d.msgs;lastSig=all.map(m=>m.id).join()}
+  catch(e){$("err").textContent="كلمة السر غير صحيحة";$("pw").value="";return}
+  $("err").textContent="";setInterval(poll,4000);
+  $("login").classList.add("hide");
+  runHack(()=>{$("scan").classList.remove("hide");runScan()});
+}
+
+function runScan(){
+  const pts=$("pts");pts.innerHTML="";
+  const P=[[70,95],[130,95],[100,130],[78,172],[122,172],[100,195],[45,120],[155,120],[100,60],[60,150],[140,150]];
+  P.forEach(([x,y],i)=>{const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",3);c.setAttribute("class","pt");c.style.animationDelay=(i*.3)+"s";pts.appendChild(c)});
+  const steps=["INITIALIZING SENSOR","MAPPING FACIAL GEOMETRY","MATCHING DATABASE","CROSS-CHECKING IDENTITY","ACCESS GRANTED"];
+  let i=0;
+  const tick=()=>{
+    $("st").className="st";$("st").textContent=steps[i];addLog("0x"+(Math.random()*65535|0).toString(16).padStart(4,"0")+"  "+hx(7)+"  "+steps[i]);$("fill").style.width=((i+1)/steps.length*100)+"%";beep(1200,.07,.05,"sine");
+    i++;
+    if(i<steps.length)setTimeout(tick,900);
+    else{$("st").className="ok";setTimeout(enter,1000)}
+  };
+  tick();
+}
+
+function enter(){
+  $("scan").classList.add("hide");
+  const u=USERS[me];
+  if(u.admin){$("admin").classList.remove("hide");$("anm").textContent=u.name;
+    $("to").innerHTML="";
+    Object.keys(USERS).filter(k=>!USERS[k].admin).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=USERS[k].name;$("to").appendChild(o)});
+  }else{$("view").classList.remove("hide");$("nm").textContent=u.name}
+  render();
+}
+
+function mk(m){
+  const c=document.createElement("div");c.className="card "+(m.kind||"");
+  const s=document.createElement("small");s.textContent=m.ts?new Date(m.ts).toLocaleString("en-GB"):"ARCHIVE";c.appendChild(s);
+  if(m.kind==="threat"||m.kind==="location"){const k=document.createElement("div");k.className="tag";k.textContent=m.kind==="threat"?"⚠ THREAT DETECTED":"◎ TARGET LOCATION LOCKED";c.insertBefore(k,c.firstChild)}
+  if(m.kind==="location"){const g=document.createElement("div"),a=document.createElement("div"),b=document.createElement("div"),q=document.createElement("div");g.className="coords";q.className="trk";q.textContent="TRACKING LIVE ● ±3m";g.append(a,b);c.append(g,q);scr(a,"LAT  ",m.lat);scr(b,"LNG  ",m.lng)}
+  if(m.text){const p=document.createElement("p");c.appendChild(p);typeIn(p,m.text)}
+  sfx(m);
+  if(m.audio&&/^https:\/\//.test(m.audio)){const a=document.createElement("audio");a.controls=true;a.src=m.audio;c.appendChild(a)}
+  return c;
+}
+
+function render(){
+  if(!me)return;
+  if(USERS[me].admin){
+    const box=$("sent");box.innerHTML="";
+    all.forEach(m=>{
+      const c=mk(m);const r=document.createElement("div");r.className="row";
+      const t=document.createElement("small");t.textContent="TO: "+(USERS[m.to]?USERS[m.to].name:m.to);
+      const b=document.createElement("button");b.className="sm";b.textContent="حذف";
+      b.onclick=()=>fetch("/api/msgs?pw="+encodeURIComponent(PW)+"&id="+m.id,{method:"DELETE"}).then(poll);
+      r.append(t,b);c.prepend(r);box.appendChild(c);
+    });
+    return;
+  }
+  const box=$("msgs");box.innerHTML="";
+  const mine=all.filter(m=>m.to===me);
+  if(!mine.length&&DEFAULTS[me])box.appendChild(mk({text:DEFAULTS[me]}));
+  mine.forEach(m=>box.appendChild(mk(m)));
+  $("status").textContent="";
+}
+
+$("send").onclick=async()=>{
+  const text=$("txt").value.trim(),f=$("aud").files[0],e=$("aerr");e.textContent="";
+  const kind=$("kind").value,lat=$("lat").value.trim(),lng=$("lng").value.trim();
+  if(kind==="location"&&!(lat&&lng&&isFinite(lat)&&isFinite(lng))){e.textContent="أدخل الإحداثيات بالأرقام";return}
+  if(!text&&!f&&kind!=="location"){e.textContent="اكتب رسالة أو أضف فويس";return}
+  
+  try{
+    let audio=null;
+    if(f){const r=await fetch("/api/upload?pw="+encodeURIComponent(PW)+"&name="+encodeURIComponent(f.name),{method:"POST",body:f});if(!r.ok){e.textContent="فشل رفع الفويس (الحد 4MB)";return}audio=(await r.json()).url}
+    const rs=await fetch("/api/msgs?pw="+encodeURIComponent(PW),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({to:$("to").value,text,audio,kind,lat:kind==="location"?lat:null,lng:kind==="location"?lng:null})});if(!rs.ok)throw 0;await poll();
+    $("txt").value="";$("aud").value="";e.textContent="تم الإرسال";
+  }catch(x){e.textContent="فشل الإرسال"}
+};
+const hx=n=>Array.from({length:n},()=>(Math.random()*256|0).toString(16).padStart(2,"0")).join(" ");
+function addLog(s){const l=$("log");l.textContent+=s+"\n";l.scrollTop=l.scrollHeight}
+const seen=new Set();
+function typeIn(p,t){if(seen.has(t)){p.textContent=t;return}seen.add(t);let i=0;const k=setInterval(()=>{p.textContent=t.slice(0,++i)+"▌";if(i>=t.length){clearInterval(k);p.textContent=t}},35)}
+["> establishing secure channel…","> relay 3/3 connected","> encryption: AES-256 ✓","> awaiting credentials_"].forEach((l,i)=>setTimeout(()=>{$("boot").textContent+=(i?"\n":"")+l},450*(i+1)));
+(()=>{
+const cv=$("rain"),x=cv.getContext("2d"),ch="01アイウエオカキクケコ{}<>/#$%ABCDEF";let w,h,dr;
+function rs(){w=cv.width=innerWidth;h=cv.height=innerHeight;dr=Array.from({length:Math.ceil(w/16)},()=>Math.random()*h/16)}
+rs();addEventListener("resize",rs);
+setInterval(()=>{x.fillStyle="rgba(5,6,7,.12)";x.fillRect(0,0,w,h);x.font="14px monospace";
+dr.forEach((y,i)=>{x.fillStyle=Math.random()<.03?"#d4142c":"#19c37d";x.fillText(ch[Math.random()*ch.length|0],i*16,y*16);dr[i]=y*16>h&&Math.random()>.975?0:y+1})},60);
+const c=()=>{$("clk").textContent=new Date().toISOString().replace("T"," ").slice(0,19)+" UTC"};c();setInterval(c,1000);
+})();
+function runHack(done){
+const H=$("hack"),p=$("hlog"),bar=$("hfill");p.textContent="";bar.style.width="0";$("hbig").textContent="⚠ SYSTEM BREACH";
+H.classList.add("on","shake");siren(4.2);
+try{navigator.vibrate&&navigator.vibrate([200,80,200,80,400])}catch(e){}
+const L=["[!] intrusion detected","[!] bypassing lock screen ...... OK","[!] privilege escalation ....... ROOT","[!] camera ..................... ACCESSED","[!] microphone ................. ACCESSED","[!] gallery ................... COPYING 2,481 FILES","[!] contacts ................... UPLOADING","[!] messages ................... DUMPING","[!] location ................... TRACKING","[!] kill switch ................ DISABLED"];
+let i=0;
+const t=setInterval(()=>{
+p.textContent+=L[i]+"\n";noise(.04,.15);beep(300+i*80,.05,.1);bar.style.width=((i+1)/L.length*100)+"%";H.classList.toggle("red",i%2===0);i++;
+if(i>=L.length){clearInterval(t);$("hbig").textContent="DEVICE COMPROMISED";noise(.6,.3);beep(90,.8,.3,"sawtooth");
+setTimeout(()=>{H.classList.remove("on","red","shake");done()},1500)}
+},380);
+}
+let AC=null,master=null,muted=false;
+function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.5;master.connect(AC.destination);
+const o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();
+o.type="sawtooth";o.frequency.value=48;f.type="lowpass";f.frequency.value=170;g.gain.value=.05;o.connect(f);f.connect(g);g.connect(master);o.start();
+l.frequency.value=.15;lg.gain.value=.03;l.connect(lg);lg.connect(g.gain);l.start();
+setInterval(()=>{if(Math.random()<.5)beep(700+Math.random()*1800,.03,.03)},650);
+setInterval(()=>{if(Math.random()<.25)noise(.08,.04)},900)}catch(e){AC=null}}
+function beep(fr,d,v,t){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=t||"square";o.frequency.value=fr;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(master);o.start();o.stop(n+d)}
+function noise(d,v){if(!AC)return;const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=v;s.buffer=b;s.connect(g);g.connect(master);s.start()}
+function siren(sec){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type="sawtooth";g.gain.value=.1;o.connect(g);g.connect(master);for(let i=0;i<sec*3;i++)o.frequency.setValueAtTime(i%2?520:880,t+i/3);o.start();o.stop(t+sec)}
+const sfxSeen=new Set();
+function sfx(m){const k=m.id||m.kind+m.text+m.lat;if(sfxSeen.has(k))return;sfxSeen.add(k);
+if(m.kind==="threat"){beep(60,.9,.3,"sawtooth");noise(.5,.2);setTimeout(()=>beep(55,.9,.3,"sawtooth"),500)}
+else if(m.kind==="location"){[0,250,500].forEach(t=>setTimeout(()=>beep(1500,.12,.12,"sine"),t))}
+else beep(900,.08,.08)}
+function scr(el,lb,val){const t=String(val),key="c"+lb+t;if(seen.has(key)){el.textContent=lb+t;return}seen.add(key);let n=0;const k=setInterval(()=>{n++;el.textContent=lb+t.split("").map((ch,i)=>/\d/.test(ch)&&i>=n?(Math.random()*10|0):ch).join("");if(n>=t.length)clearInterval(k)},80)}
+const TPL={msg:"",threat:"أنا عارف وين إنت. لا تحاول تهرب… الوقت بيخلص.",location:"هاد آخر مكان شفناك فيه."};let lastT="";
+$("kind").onchange=()=>{const k=$("kind").value,t=$("txt");$("locf").classList.toggle("hide",k!=="location");if(!t.value.trim()||t.value===lastT){t.value=TPL[k];lastT=TPL[k]}};
+$("snd").onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:.5;$("snd").textContent=muted?"SND:OFF":"SND:ON"};
+</script>
+</body>
+</html>
